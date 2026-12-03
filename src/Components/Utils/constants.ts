@@ -1,8 +1,5 @@
 
 export const PERSONAL_FINANCE_CATEGORIES: string[] = [
-    "Income",
-    "Transfer In", 
-    "Transfer Out", 
     "Loan Payments", 
     "Bank Fees", 
     "Entertainment", 

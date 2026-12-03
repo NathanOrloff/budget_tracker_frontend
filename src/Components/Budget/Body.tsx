@@ -39,7 +39,7 @@ export default function Body() {
 
   const handleAddClick = (event: any) => {
     if (category === '') return;
-    setBudget([...budget, { category: category, amount: 0 }]);
+    setBudget([...budget, { category: category, amount: amount }]);
     setCategory('');
     setAmount(0);
   }
@@ -96,8 +96,8 @@ export default function Body() {
                   label="Category"
                   onChange={handleCategoryChange}
                 >
-                  {PERSONAL_FINANCE_CATEGORIES.map((row, index) => (
-                    <MenuItem value={index}>{row}</MenuItem>
+                  {PERSONAL_FINANCE_CATEGORIES.map((row) => (
+                    <MenuItem value={row}>{row}</MenuItem>
                   ))}
                 </Select>
               </FormControl>
@@ -140,7 +140,7 @@ export default function Body() {
                       <StyledTableCell component="th" scope="row">
                         {row.category}
                       </StyledTableCell>
-                      <StyledTableCell align="right">{row.amount}</StyledTableCell>
+                      <StyledTableCell align="right">${Number(row.amount ?? 0).toFixed(2)}</StyledTableCell>
                       <StyledTableCell align="right"><Button onClick={() => handleRemoveClick(index)} variant="contained" color='error' sx={{ width: 30 }}>X</Button></StyledTableCell>
                     </StyledTableRow>
                   ))}
