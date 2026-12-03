@@ -26,7 +26,7 @@ type BudgetItem = {
 
 export default function Body() {
   const [category, setCategory] = React.useState('');
-  const [amount, setAmount] = React.useState<number>(0);
+  const [amount, setAmount] = React.useState<number|undefined>();
   const [budget, setBudget] = React.useState<BudgetItem[]>([]);
 
   const handleCategoryChange = (event: any) => {
@@ -34,14 +34,14 @@ export default function Body() {
   };
 
   const handleAmountChange = (event: any) => {
-    setAmount(event.target.value as number);
+    setAmount(event.target.value === '' ? undefined : Number(event.target.value))
   }
 
   const handleAddClick = (event: any) => {
     if (category === '') return;
-    setBudget([...budget, { category: category, amount: amount }]);
+    setBudget([...budget, { category: category, amount: (amount ?? 0) }]);
     setCategory('');
-    setAmount(0);
+    setAmount(undefined);
   }
 
   const handleRemoveClick = (indexToRemove: number) => {
@@ -107,7 +107,7 @@ export default function Body() {
                 label="Amount"
                 variant="outlined"
                 type="number"
-                value={amount}
+                value={amount ?? ''}
                 onChange={handleAmountChange}
                 slotProps={{
                   input: {
