@@ -23,6 +23,19 @@ export type AccountIsRegisteredOutput = {
     is_registered: boolean
 }
 
+export type BudgetCategory = {
+    personal_finance_category: string,
+    amount: number
+}
+
+export type GetBudgetOutput = {
+    categories: BudgetCategory[]
+}
+
+export type UpsertBudgetInput = {
+    categories: BudgetCategory[]
+}
+
 export type PersonalFinanceCategory = 
     "INCOME" | "TRANSFER_IN" | "TRANSFER_OUT" | "LOAN_PAYMENTS" | "BANK_FEES" | 
     "ENTERTAINMENT" | "FOOD_AND_DRINK" | "GENERAL_MERCHANDISE" | "HOME_IMPROVEMENT" | 

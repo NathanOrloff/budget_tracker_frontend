@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import { getCurrentSession } from '../Components/Auth/authService';
-import { AccountIsRegisteredOutput, CreateLinkTokenOutput, ExchangePublicTokenInput, TransactionOutput } from './types';
+import { AccountIsRegisteredOutput, CreateLinkTokenOutput, ExchangePublicTokenInput, GetBudgetOutput, TransactionOutput, UpsertBudgetInput } from './types';
 
 export const budgetAppApi = createApi({
     reducerPath: 'budgetAppApi',
@@ -34,6 +34,20 @@ export const budgetAppApi = createApi({
             query: () => `account-is-registered`
         }),
 
+        getBudget: build.query<GetBudgetOutput, void>({
+            query: () => `budget`
+        }),
+
+        upsertBudget: build.mutation<void, UpsertBudgetInput>({
+            query: (input) => ({
+                url: `budget`,
+                method: 'POST',
+                body: {
+                    categories: input.categories
+                },
+            }),
+        }),
+
         createLinkToken: build.mutation<CreateLinkTokenOutput, void>({
             query: () => `create-link-token`
         }),
@@ -55,6 +69,8 @@ export const {
     useListTransactionsQuery,
     useGetMonthlyTransactionTotalsQuery,
     useAccountIsRegisteredQuery,
+    useGetBudgetQuery,
+    useUpsertBudgetMutation,
     useCreateLinkTokenMutation,
     useExchangePublicTokenMutation
 } = budgetAppApi

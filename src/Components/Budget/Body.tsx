@@ -14,10 +14,11 @@ import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
 import TextField from '@mui/material/TextField'
 import Paper from '@mui/material/Paper';
-import React from 'react'
+import React, { useEffect } from 'react'
 import { styled } from '@mui/material/styles'
 import Stack from '@mui/material/Stack'
 import { PERSONAL_FINANCE_CATEGORIES } from '../Utils/constants'
+import { useGetBudgetQuery } from '../../api/apiQueries'
 
 type BudgetItem = {
   category: string,
