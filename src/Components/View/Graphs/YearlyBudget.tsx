@@ -19,7 +19,14 @@ export default function YearlyBudget() {
         Sep: 8, Oct: 9, Nov: 10, Dec: 11
     };
 
-    const sortedTotals = Object.entries(totals).sort(([keyA], [keyB]) => monthOrder[keyA] - monthOrder[keyB]);
+    const toSortValue = (key: string): number => {
+        const [month, year] = key.split("-");
+        return Number(year) * 12 + monthOrder[month];
+    };
+
+    const sortedTotals = Object.entries(totals).sort(
+        ([keyA], [keyB]) => toSortValue(keyA) - toSortValue(keyB)
+    );
 
     const spendingByMonthDataset: any = [];
     sortedTotals.forEach((value, _) => {

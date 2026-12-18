@@ -5,13 +5,14 @@ import YearlyBudget from './Graphs/YearlyBudget';
 import TopPlacesSpentAt from './Graphs/TopPlacesSpentAt';
 import { useListTransactionsQuery } from '../../api/apiQueries';
 import { getErrorMessage } from '../utils/error';
+import Spinner from '../Utils/Spinner/Spinner';
 
 export default function Body() {
   const d = new Date();
   d.setDate(0); // start of the month
   const { data: thisMonthsTransacs, error, isLoading } = useListTransactionsQuery(d.toISOString().split('T')[0]);
   if (isLoading) {
-    return <div>Loading...</div>
+    return <div><Spinner/></div>
   }
   
   if (error) {
