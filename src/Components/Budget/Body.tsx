@@ -18,7 +18,12 @@ import React, { useEffect } from 'react'
 import { styled } from '@mui/material/styles'
 import Stack from '@mui/material/Stack'
 import { PERSONAL_FINANCE_CATEGORIES } from '../Utils/constants'
-import { useGetBudgetQuery } from '../../api/apiQueries'
+import { useGetBudgetQuery, useUpsertBudgetMutation } from '../../api/apiQueries'
+import Spinner from '../Utils/Spinner/Spinner'
+import Alert from '@mui/material/Alert'
+import { getErrorMessage } from '../utils/error'
+import { BackendCategoryToFrontendCategory, FrontendCategorytoBackendCategory } from '../Utils/general'
+import { BudgetCategory, UpsertBudgetInput } from '../../api/types'
 
 type BudgetItem = {
   category: string,
@@ -30,6 +35,30 @@ export default function Body() {
   const [amount, setAmount] = React.useState<number|undefined>();
   const [budget, setBudget] = React.useState<BudgetItem[]>([]);
 
+  const { data, error, isLoading } = useGetBudgetQuery();
+  const [upsertBudget, { isLoading: upsertIsLoading, isSuccess, error: upsertError }] = useUpsertBudgetMutation();
+
+  useEffect(() => {
+    if (data?.categories && data.categories.length > 0) {
+      const initialBudget: BudgetItem[] = data.categories.map((category): BudgetItem => ({
+        category: BackendCategoryToFrontendCategory(category.personal_finance_category),
+        amount: category.amount,
+      }));
+      setBudget(initialBudget);
+    }
+  }, [data]);
+
+  if (isLoading || upsertIsLoading) {
+    return <div><Spinner/></div>
+  }
+  
+  if (error) {
+    return (
+      <Alert severity="error">
+          {getErrorMessage(error)}
+      </Alert>
+    )
+  }
   const handleCategoryChange = (event: any) => {
     setCategory(event.target.value as string);
   };
@@ -47,6 +76,21 @@ export default function Body() {
 
   const handleRemoveClick = (indexToRemove: number) => {
     setBudget((prevRows) => prevRows.filter((_, idx) => idx !== indexToRemove));
+  }
+
+  const handleSubmitClick = async () => {
+    const cats = budget.map((item): BudgetCategory => ({
+      personal_finance_category: FrontendCategorytoBackendCategory(item.category),
+      amount: item.amount
+    }))
+    const input: UpsertBudgetInput = {
+      categories: cats
+    }
+    try {
+      await upsertBudget(input).unwrap();
+    } catch (err) {
+      console.log(err);
+    }
   }
 
   const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -149,7 +193,7 @@ export default function Body() {
               </Table>
             </TableContainer>
             <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-              <Button variant="contained" sx={{ width: 250 }} >Submit</Button>
+              <Button variant="contained" sx={{ width: 250 }} onClick={handleSubmitClick}>Submit</Button>
             </Box>
           </Stack>
         </Card>

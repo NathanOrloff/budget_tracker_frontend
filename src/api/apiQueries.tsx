@@ -35,7 +35,8 @@ export const budgetAppApi = createApi({
         }),
 
         getBudget: build.query<GetBudgetOutput, void>({
-            query: () => `budget`
+            query: () => `budget`,
+            transformResponse: (response: { data: GetBudgetOutput }) => response.data,
         }),
 
         upsertBudget: build.mutation<void, UpsertBudgetInput>({
