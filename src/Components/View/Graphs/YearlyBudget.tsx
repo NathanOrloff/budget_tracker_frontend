@@ -3,13 +3,22 @@ import Card from '@mui/material/Card'
 import Stack from '@mui/material/Stack';
 import { LineChart } from '@mui/x-charts';
 import { useGetMonthlyTransactionTotalsQuery } from '../../../api/apiQueries';
+import { GetBudgetOutput } from '../../../api/types';
 
-export default function YearlyBudget() {
+export type YearlyBudgetProps = {
+    budget: GetBudgetOutput
+}
+
+export default function YearlyBudget({ budget }: YearlyBudgetProps) {
 
     const { data, error, isLoading } = useGetMonthlyTransactionTotalsQuery();
     if (isLoading || !data) {
         return <div>Loading...</div>
     }
+
+    const monthyBudgetTotal = budget.categories
+        .map((item) => item.amount)
+        .reduce((sum, amount) => sum + amount, 0);
 
     const totals = data.data;
 
@@ -32,7 +41,8 @@ export default function YearlyBudget() {
     sortedTotals.forEach((value, _) => {
         spendingByMonthDataset.push({
             month: value[0],
-            total: value[1]
+            total: value[1],
+            monthlyBudget: monthyBudgetTotal,
         })
     })
 
@@ -56,6 +66,13 @@ export default function YearlyBudget() {
                         {
                             dataKey: 'total',
                             label: 'Spending by month',
+                            curve: 'linear',
+                            showMark: true,
+                            shape: 'circle',
+                        },
+                        {
+                            dataKey: 'monthlyBudget',
+                            label: 'Monthly Budget',
                             curve: 'linear',
                             showMark: true,
                             shape: 'circle',
