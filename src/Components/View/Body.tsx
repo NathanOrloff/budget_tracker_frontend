@@ -37,7 +37,7 @@ export default function Body() {
 
   return (
     <Box sx={{ flexGrow: 1, backgroundColor: "#F5F5F5" }}>
-      <MonthlyBudget transactions={thisMonthsTransacs}/>
+      <MonthlyBudget transactions={thisMonthsTransacs} budget={budget}/>
       <YearlyBudget budget={budget}/>
       <TopPlacesSpentAt transactions={thisMonthsTransacs}/>
     </Box>
